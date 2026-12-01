@@ -1,6 +1,5 @@
-
 esphome:
-  name: kincony-baterie8
+  name: project-template-esp32
   friendly_name: KinCony Baterie 8
 
 esp32:
@@ -15,7 +14,7 @@ ota:
   - platform: esphome
 
 wifi:
-  use_address: kincony-baterie8.local
+  use_address: project-template-esp32.local
 
 # Připojení k vašemu Victron Cerbo GX
 mqtt:
