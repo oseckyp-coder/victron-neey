@@ -1,29 +1,105 @@
+yaml
 esphome:
-  name: project-template
-  friendly_name: Project Template
-  # Automatically add the mac address to the name
-  # so you can use a single firmware for all devices
-  name_add_mac_suffix: true
+  name: kincony-baterie8
+  friendly_name: KinCony Baterie 8
 
 esp32:
   board: esp32dev
   framework:
-    type: esp-idf
+    type: arduino
 
-# To be able to get logs from the device via serial and api.
 logger:
+  level: INFO
 
-# API is a requirement of the dashboard import.
-api:
-
-# OTA is required for Over-the-Air updating
 ota:
   - platform: esphome
 
 wifi:
-  # Set up a wifi access point using the device name above
-  ap:
+  use_address: kincony-baterie8.local
 
-# In combination with the `ap` this allows the user
-# to provision wifi credentials to the device.
-captive_portal:
+# Připojení k vašemu Victron Cerbo GX
+mqtt:
+  broker: 192.168.0.115
+  topic_prefix: neey_baterie8
+
+# Bluetooth pro komunikaci s Neey 4
+esp32_ble_tracker:
+  scan_parameters:
+    active: false
+
+ble_client:
+  - mac_address: "37:39:01:01:15:EE"
+    id: ble_neey_8
+
+external_components:
+  - source: github://syssi/esphome-jk-bms@main
+    refresh: 0s
+
+heltec_balancer_ble:
+  - ble_client_id: ble_neey_8
+    id: balancer_8
+    update_interval: 5s
+
+# 4 relé na desce KinCony KC868-A4
+switch:
+  - platform: gpio
+    name: "Rele 1"
+    pin: GPIO2
+  - platform: gpio
+    name: "Rele 2"
+    pin: GPIO15
+  - platform: gpio
+    name: "Rele 3"
+    pin: GPIO5
+  - platform: gpio
+    name: "Rele 4"
+    pin: GPIO4
+  - platform: heltec_balancer_ble
+    heltec_balancer_ble_id: balancer_8
+    balancer:
+      name: "Balancer 8 Zapnuto"
+
+# Hodnoty z balancéru Neey 4 (15 článků)
+sensor:
+  - platform: heltec_balancer_ble
+    heltec_balancer_ble_id: balancer_8
+    min_cell_voltage:
+      name: "B8 Min napeti clanku"
+    max_cell_voltage:
+      name: "B8 Max napeti clanku"
+    delta_cell_voltage:
+      name: "B8 Rozdil napeti"
+    total_voltage:
+      name: "B8 Celkove napeti"
+    balancing_current:
+      name: "B8 Balancni proud"
+    cell_voltage_1:
+      name: "B8 Clanek 01"
+    cell_voltage_2:
+      name: "B8 Clanek 02"
+    cell_voltage_3:
+      name: "B8 Clanek 03"
+    cell_voltage_4:
+      name: "B8 Clanek 04"
+    cell_voltage_5:
+      name: "B8 Clanek 05"
+    cell_voltage_6:
+      name: "B8 Clanek 06"
+    cell_voltage_7:
+      name: "B8 Clanek 07"
+    cell_voltage_8:
+      name: "B8 Clanek 08"
+    cell_voltage_9:
+      name: "B8 Clanek 09"
+    cell_voltage_10:
+      name: "B8 Clanek 10"
+    cell_voltage_11:
+      name: "B8 Clanek 11"
+    cell_voltage_12:
+      name: "B8 Clanek 12"
+    cell_voltage_13:
+      name: "B8 Clanek 13"
+    cell_voltage_14:
+      name: "B8 Clanek 14"
+    cell_voltage_15:
+      name: "B8 Clanek 15"
