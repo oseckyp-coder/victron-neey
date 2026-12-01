@@ -10,8 +10,12 @@ esp32:
 logger:
   level: INFO
 
+web_server:
+  port: 80
+
 ota:
   - platform: esphome
+  - platform: web_server
 
 wifi:
   ssid: "jana1"
@@ -19,17 +23,14 @@ wifi:
   ap:
     ssid: "KinCony-Baterie8-Zaloha"
 
-# Připojení k vašemu Victron Cerbo GX
 mqtt:
   broker: 192.168.0.115
   topic_prefix: neey_baterie8
 
-# Sběrnice pro teplotní čidlo DS18B20 na KinCony KC868-A4
 one_wire:
   - platform: gpio
     pin: GPIO13
 
-# Bluetooth pro komunikaci s Neey 4
 esp32_ble_tracker:
   scan_parameters:
     active: false
@@ -47,7 +48,6 @@ heltec_balancer_ble:
     id: balancer_8
     update_interval: 5s
 
-# 4 relé na desce KinCony KC868-A4
 switch:
   - platform: gpio
     name: "Rele 1"
@@ -66,7 +66,6 @@ switch:
     balancer:
       name: "Balancer 8 Zapnuto"
 
-# Hodnoty z balancéru Neey 4 (15 článků) + teplotní čidlo
 sensor:
   - platform: dallas_temp
     name: "B8 Teplota cidlo 1"
