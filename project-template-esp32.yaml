@@ -1,4 +1,4 @@
-yaml
+
 esphome:
   name: kincony-baterie8
   friendly_name: KinCony Baterie 8
