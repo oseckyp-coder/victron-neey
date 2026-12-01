@@ -14,7 +14,10 @@ ota:
   - platform: esphome
 
 wifi:
-  use_address: project-template-esp32.local
+  ssid: "jana1"
+  password: "SP11rL7Y"
+  ap:
+    ssid: "KinCony-Baterie8-Zaloha"
 
 # Připojení k vašemu Victron Cerbo GX
 mqtt:
